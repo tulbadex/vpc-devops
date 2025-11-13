@@ -1,0 +1,64 @@
+{
+  "security_groups": [
+    {
+      "name": "web-sg",
+      "description": "Security group for web servers",
+      "subnet": "10.0.1.0/24",
+      "ingress": [
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "source": "0.0.0.0/0",
+          "action": "allow"
+        },
+        {
+          "port": 443,
+          "protocol": "tcp",
+          "source": "0.0.0.0/0",
+          "action": "allow"
+        },
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "source": "10.0.0.0/16",
+          "action": "allow"
+        }
+      ],
+      "egress": [
+        {
+          "port": "all",
+          "protocol": "all",
+          "destination": "0.0.0.0/0",
+          "action": "allow"
+        }
+      ]
+    },
+    {
+      "name": "db-sg",
+      "description": "Security group for database servers",
+      "subnet": "10.0.2.0/24",
+      "ingress": [
+        {
+          "port": 3306,
+          "protocol": "tcp",
+          "source": "10.0.1.0/24",
+          "action": "allow"
+        },
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "source": "10.0.1.0/24",
+          "action": "deny"
+        }
+      ],
+      "egress": [
+        {
+          "port": "all",
+          "protocol": "all",
+          "destination": "10.0.0.0/16",
+          "action": "allow"
+        }
+      ]
+    }
+  ]
+}
